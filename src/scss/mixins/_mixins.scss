@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 @mixin border-radius($radius) {
 -webkit-border-radius: $radius;
 -moz-border-radius: $radius;
@@ -29,7 +31,7 @@ border-radius: $radius;
 /// @return {Number} - Unitless number
 @function strip-unit($number) {
     @if type-of($number) == 'number' and not unitless($number) {
-        @return $number / ($number * 0 + 1);
+        @return math.div($number, $number * 0 + 1);
     }
     @return $number;
 }
@@ -47,7 +49,7 @@ border-radius: $radius;
     // px input
     @if unit($sizeValue) == 'px' {
         font-size: $sizeValue $important;
-        font-size: strip-unit(percentage($sizeValue / $font-size-base) / 100) * 1rem $important;
+        font-size: math.div($sizeValue, $font-size-base) * 1rem $important;
     }
     // rem input
     @else if unitless($sizeValue) {
